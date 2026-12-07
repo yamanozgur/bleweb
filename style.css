@@ -148,7 +148,8 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   .controls{bottom:12px}
   nav a{padding:0 12px 0 0;font-size:18px}
   .show{grid-template-columns:64px minmax(0,1fr);gap:8px 16px}
-  .show img{display:none}
+  .show img,.show .thumb{display:none}
+  .show :is(h2,h3){font-size:clamp(19px,6.1vw,28px)}
   .date b{font-size:42px}
   .tickets{grid-column:2}
   .tickets>.btn,.tickets summary{width:100%}
@@ -237,3 +238,7 @@ footer .social a:hover{color:var(--text);border-color:var(--text)}
 .contact dt{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
 .contact a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 .contact address{font-style:normal}
+
+/* Listede sanatçı adının yanındaki şehir */
+.show .where{font-family:var(--body);font-weight:300;font-size:.74em;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.show .where span{margin-inline:.2em .35em;color:var(--accent-hover)}

@@ -1,0 +1,93 @@
+const buttons = document.querySelectorAll('.filters button');
+buttons.forEach(button => button.addEventListener('click', () => {
+  buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+  document.querySelectorAll('.show').forEach(show => {
+    show.hidden = button.dataset.city !== '' && show.dataset.city !== button.dataset.city;
+  });
+}));
+// Açık bilet menüsünü dışarı tıklayınca veya Esc ile kapat
+const closeMenus = except => document.querySelectorAll('details[open]').forEach(d => { if (d !== except) d.open = false; });
+document.addEventListener('click', e => closeMenus(e.target.closest('details')));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+
+// Tam ekran slayt gösterisi (yalnızca ana sayfa)
+if (document.querySelector('.hero')) {
+const hero = document.querySelector('.hero');
+const slides = [...hero.querySelectorAll('.slide')];
+const dots = [...hero.querySelectorAll('.dot')];
+const play = hero.querySelector('.play');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let index = 0, elapsed = 0, paused = reduce, hovering = false, focused = false, startX = null;
+function show(n) {
+  index = (n + slides.length) % slides.length;
+  slides.forEach((s, i) => { s.classList.toggle('active', i === index); s.inert = i !== index; });
+  dots.forEach((d, i) => d.setAttribute('aria-current', i === index));
+  schedule();
+}
+// Süre yalnızca slayt gerçekten izlenirken birikir
+function schedule() {
+  elapsed = 0;
+}
+setInterval(() => {
+  if (paused || hovering || focused || document.hidden) return;
+  elapsed += 250;
+  if (elapsed >= 6000) show(index + 1);
+}, 250);
+function paintPlay() {
+  play.classList.toggle('paused', paused);
+  play.setAttribute('aria-label', paused ? 'Slayt gösterisini başlat' : 'Slayt gösterisini duraklat');
+}
+play.addEventListener('click', () => { paused = !paused; focused = false; paintPlay(); schedule(); });
+hero.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => show(index + Number(b.dataset.step))));
+dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+const info = hero.querySelector('.slides');
+hero.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { hovering = !!e.target.closest('.actions,.controls'); schedule(); } });
+hero.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+hero.addEventListener('focusin', e => { focused = e.target.matches(':focus-visible'); schedule(); });
+hero.addEventListener('focusout', () => { focused = false; schedule(); });
+hero.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(index - 1); if (e.key === 'ArrowRight') show(index + 1); });
+info.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+info.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+});
+paintPlay();
+schedule();
+}
+
+// Geçmiş konser şeridi
+const rail = document.querySelector('.rail');
+if (rail) {
+  const arrows = [...document.querySelectorAll('[data-scroll]')];
+  const update = () => {
+    arrows[0].disabled = rail.scrollLeft <= 8;
+    arrows[1].disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 8;
+  };
+  arrows.forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: Number(b.dataset.scroll) * rail.clientWidth * 0.8 })));
+  rail.style.scrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  rail.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
+
+// İletişim formu
+const form = document.getElementById('iletisim-formu');
+if (form) {
+  const fields = [...form.querySelectorAll('input, textarea')];
+  const check = el => {
+    const ok = el.value.trim() !== '' && el.validity.valid;
+    el.setAttribute('aria-invalid', !ok);
+    document.getElementById(el.id + '-hata').hidden = ok;
+    return ok;
+  };
+  fields.forEach(el => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); }));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const invalid = fields.filter(el => !check(el));
+    if (invalid.length) { invalid[0].focus(); return; }
+    const v = Object.fromEntries(new FormData(form));
+    location.href = 'mailto:info@blacklabelevents.com.tr?subject=' + encodeURIComponent(v.konu) +
+      '&body=' + encodeURIComponent(v.mesaj + '\n\n' + v.ad + '\n' + v.eposta);
+    document.getElementById('form-durum').textContent = 'E-posta uygulamanız açılıyor. Mesajı oradan gönderin.';
+  });
+}

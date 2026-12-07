@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>İletişim | Black Label Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="inner">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<p class="note">Tasarım taslağı. Resmî site: <a href="https://www.blacklabelevents.com.tr">blacklabelevents.com.tr</a></p>
+
+<header>
+  <div class="wrap">
+    <a href="index.html"><img src="logo.png" width="300" height="231" alt="Black Label Events ana sayfa"></a>
+    <nav aria-label="Ana menü">
+      <a href="konserler.html">Konserler</a>
+      <a href="arsiv.html">Arşiv</a>
+      <a href="hakkimizda.html">Biz Kimiz</a>
+      <a href="iletisim.html" aria-current="page">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main id="icerik">
+  <section>
+    <div class="wrap about">
+      <div>
+        <h1 class="title">Bize ulaşın</h1>
+        <p class="lead">Sorularınız, iş birliği ve sponsorluk talepleriniz için formu doldurun.</p>
+      </div>
+      <form id="iletisim-formu" novalidate>
+        <div class="field"><label for="ad">Adınız soyadınız</label><input id="ad" name="ad" autocomplete="name" required aria-describedby="ad-hata"><p class="error" id="ad-hata" hidden>Adınızı yazın.</p></div>
+        <div class="field"><label for="eposta">E-posta adresiniz</label><input id="eposta" name="eposta" type="email" autocomplete="email" required aria-describedby="eposta-hata"><p class="error" id="eposta-hata" hidden>Geçerli bir e-posta adresi yazın.</p></div>
+        <div class="field"><label for="konu">Konu</label><input id="konu" name="konu" required aria-describedby="konu-hata"><p class="error" id="konu-hata" hidden>Konuyu yazın.</p></div>
+        <div class="field"><label for="mesaj">Mesajınız</label><textarea id="mesaj" name="mesaj" rows="6" required aria-describedby="mesaj-hata"></textarea><p class="error" id="mesaj-hata" hidden>Mesajınızı yazın.</p></div>
+        <button class="btn primary" type="submit">Gönder</button>
+        <p class="muted" id="form-durum" role="status">Taslakta form, mesajınızı e-posta uygulamanızda hazırlar.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h2>İletişim</h2><a href="mailto:info@blacklabelevents.com.tr">info@blacklabelevents.com.tr</a></div>
+    <div><h2>Adres</h2><address>Yeşilbağlar Mah. D100 Blv. Pendik Pera Residence<br>A Blok No:20/29, Pendik / İstanbul</address></div>
+    <div><h2>Takip edin</h2>
+      <a href="https://www.instagram.com/black_labelevents/">Instagram</a>
+      <a href="https://www.facebook.com/blacklabeleventstr">Facebook</a>
+      <a href="https://x.com/blacklabelevent">X</a>
+      <a href="https://www.linkedin.com/company/black-label-events-tr/">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

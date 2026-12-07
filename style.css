@@ -131,7 +131,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   .slide{position:relative;grid-area:1/1}
   .slide-in{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:14px;padding-top:128px;padding-bottom:76px}
   .slide .poster{order:-1;align-self:center;width:auto;height:30svh;min-height:180px;flex:none}
-  .info h2{font-size:44px;margin-bottom:10px}
+  .info h2{font-size:clamp(23px,7.4vw,44px);margin-bottom:10px}
   .eyebrow{font-size:15px;margin-bottom:8px}
   header .wrap{padding-block:8px}
   header img{width:68px}
@@ -214,9 +214,12 @@ form .btn{justify-self:start;min-width:180px}
 .event dd{font:700 23px/1.2 var(--display);text-transform:uppercase}
 .sub{font-size:24px;margin:28px 0 12px}
 .event .actions+.muted{margin-top:12px;font-size:15px}
-.story{margin-top:32px;max-width:68ch}
-.story p{margin-bottom:16px;color:#D5D2CC}
-.story h2{font-size:26px;margin:28px 0 12px}
+.story{margin-top:32px;max-width:40rem;padding:clamp(20px,3vw,36px);background:var(--surface);border:1px solid var(--line);border-radius:2px;font-size:18px;line-height:1.8}
+.story p{margin-bottom:1.4em;color:#E6E3DD}
+.story p:last-child{margin-bottom:0}
+.story h2{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:.01em;margin:36px 0 16px}
+.story h2:first-child{margin-top:0}
+.story:empty{display:none}
 @media (max-width:760px){
   .event{grid-template-columns:minmax(0,1fr)}
   .cover{position:static;max-width:420px;margin:0 auto}
@@ -239,6 +242,9 @@ footer .social a:hover{color:var(--text);border-color:var(--text)}
 .contact a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 .contact address{font-style:normal}
 
-/* Listede sanatçı adının yanındaki şehir */
-.show .where{font-family:var(--body);font-weight:300;font-size:.74em;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
-.show .where span{margin-inline:.2em .35em;color:var(--accent-hover)}
+/* Sanatçı | Şehir */
+.where{font-family:var(--body);font-weight:300;font-size:.74em;letter-spacing:.05em;text-transform:uppercase;color:#C4C1BB;white-space:nowrap}
+.bar{font-family:var(--body);font-weight:300;font-size:.74em;margin-right:.15em;color:var(--accent-hover)}
+:is(.rail,.grid) :is(.where,.bar){font-size:.82em}
+:is(.rail,.grid) .where{color:#C4C1BB}
+:is(.rail,.grid) .bar{color:var(--accent-hover)}

@@ -91,3 +91,11 @@ if (form) {
     document.getElementById('form-durum').textContent = 'E-posta uygulamanız açılıyor. Mesajı oradan gönderin.';
   });
 }
+
+// Şehir alt satıra inerse aradaki çizgiyi gizle
+const tidyBars = () => document.querySelectorAll('.where').forEach(where => {
+  const bar = where.previousElementSibling;
+  bar.style.visibility = where.offsetTop > bar.offsetTop + bar.offsetHeight / 2 ? 'hidden' : '';
+});
+document.fonts.ready.then(tidyBars);
+addEventListener('resize', tidyBars);

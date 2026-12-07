@@ -243,8 +243,8 @@ footer .social a:hover{color:var(--text);border-color:var(--text)}
 .contact address{font-style:normal}
 
 /* Sanatçı | Şehir */
-.where{font-family:var(--body);font-weight:300;font-size:.74em;letter-spacing:.05em;text-transform:uppercase;color:#C4C1BB;white-space:nowrap}
-.bar{font-family:var(--body);font-weight:300;font-size:.74em;margin-right:.15em;color:var(--accent-hover)}
-:is(.rail,.grid) :is(.where,.bar){font-size:.82em}
+.where{font-family:var(--body);font-weight:400;font-size:.78em;letter-spacing:0;text-transform:none;color:#C4C1BB;white-space:nowrap}
+.bar{font-family:var(--body);font-weight:300;font-size:.78em;margin-right:.15em;color:var(--accent-hover)}
+:is(.rail,.grid) :is(.where,.bar){font-size:.86em}
 :is(.rail,.grid) .where{color:#C4C1BB}
 :is(.rail,.grid) .bar{color:var(--accent-hover)}

@@ -228,3 +228,9 @@ form .btn{justify-self:start;min-width:180px}
   .buy .btn{flex:1;padding:0 8px}
   body:has(.buy){padding-bottom:84px}
 }
+
+/* Sosyal medya ikonları */
+.social{display:flex;flex-wrap:wrap;gap:12px}
+footer .social a{width:48px;height:48px;margin:0;justify-content:center;border:1px solid var(--line);border-radius:2px;color:var(--muted);transition:color .18s,border-color .18s}
+footer .social a:hover{color:var(--text);border-color:var(--text)}
+.social svg{width:22px;height:22px;fill:currentColor}

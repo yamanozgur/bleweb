@@ -116,6 +116,24 @@ footer h2{font-size:22px;color:var(--text);margin-bottom:12px}
 footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
 footer address{font-style:normal}
 
+.art{display:contents}
+@media (min-width:761px){
+  header .wrap{padding-block:10px}
+  header img{width:68px}
+  .slide-in{max-width:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:76px var(--pad) 60px;justify-items:center}
+  .art{display:block;grid-row:1;width:100%;height:100%;min-height:0;position:relative}
+  .slide .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;aspect-ratio:auto;background:none;box-shadow:none;filter:drop-shadow(0 20px 40px rgba(0,0,0,.55))}
+  .info{grid-row:2;width:100%;max-width:1240px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px}
+  .info .eyebrow{display:none}
+  .info h2{font-size:30px;margin:0;width:100%}
+  .info .facts{margin:0;border:0;column-gap:20px}
+  .info .facts li{padding:0;font-size:20px}
+  .info .facts span{display:none}
+  .info .actions{gap:8px}
+  .info .actions .btn{min-height:44px;font-size:18px;padding:0 18px}
+  .info .hint{width:100%;margin:0;font-size:13px}
+  .controls{bottom:8px}
+}
 @media (max-width:1000px){.archive{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){
   .about,footer .wrap{grid-template-columns:minmax(0,1fr)}
@@ -172,7 +190,7 @@ footer address{font-style:normal}
   <div class="hero" role="region" aria-roledescription="slayt gösterisi" aria-label="Yaklaşan konserler">
     <div class="slides">
     <article class="slide active" role="group" aria-roledescription="slayt" aria-label="1 / 5: Marty Friedman, Ankara">
-      <img class="backdrop" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/11/Ankara_1080-x-1350-819x1024.png" alt="">
+      <img class="backdrop" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/11/MF_Ank_FB_Event.jpg" alt="">
       <div class="wrap slide-in">
         <div class="info">
           <p class="eyebrow">Sıradaki konser · <span lang="en">Live Drama in Europe</span></p>
@@ -189,11 +207,11 @@ footer address{font-style:normal}
           </div>
           <p class="hint">Özel tasarım basılı biletler yalnızca Hammer Müzik'te satılır.</p>
         </div>
-        <img class="poster" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/11/Ankara_1080-x-1350-819x1024.png" width="819" height="1024" alt="Marty Friedman Ankara konser afişi" fetchpriority="high">
+        <picture class="art"><source media="(min-width: 761px)" srcset="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/11/MF_Ank_FB_Event.jpg" width="1200" height="628"><img class="poster" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/11/Ankara_1080-x-1350-819x1024.png" width="819" height="1024" alt="Marty Friedman Ankara konser afişi" fetchpriority="high"></picture>
       </div>
     </article>
     <article class="slide" role="group" aria-roledescription="slayt" aria-label="2 / 5: Marty Friedman, İstanbul" inert>
-      <img class="backdrop" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/11/Istanbul_1080-x-1350-819x1024.png" alt="" loading="lazy">
+      <img class="backdrop" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/11/MF_Ist_FB_Event.jpg" alt="" loading="lazy">
       <div class="wrap slide-in">
         <div class="info">
           <p class="eyebrow">Yaklaşan konser · <span lang="en">Live Drama in Europe</span></p>
@@ -210,11 +228,11 @@ footer address{font-style:normal}
           </div>
           <p class="hint">Özel tasarım basılı biletler yalnızca Hammer Müzik'te satılır.</p>
         </div>
-        <img class="poster" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/11/Istanbul_1080-x-1350-819x1024.png" width="819" height="1024" alt="Marty Friedman İstanbul konser afişi" loading="lazy">
+        <picture class="art"><source media="(min-width: 761px)" srcset="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/11/MF_Ist_FB_Event.jpg" width="1200" height="628"><img class="poster" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/11/Istanbul_1080-x-1350-819x1024.png" width="819" height="1024" alt="Marty Friedman İstanbul konser afişi" loading="lazy"></picture>
       </div>
     </article>
     <article class="slide" role="group" aria-roledescription="slayt" aria-label="3 / 5: Kovacs, İzmir" inert>
-      <img class="backdrop" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/izm_1350-819x1024.jpg" alt="" loading="lazy">
+      <img class="backdrop" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/izm_FB_Ev.jpg" alt="" loading="lazy">
       <div class="wrap slide-in">
         <div class="info">
           <p class="eyebrow">Yaklaşan konser</p>
@@ -228,11 +246,11 @@ footer address{font-style:normal}
             <a class="btn primary" href="https://www.bubilet.com.tr/izmir/etkinlik/-100-muzik-sunar-kovacs-izmir/seans/257905" target="_blank" rel="noopener">BuBilet'ten al</a>
           </div>
         </div>
-        <img class="poster" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/izm_1350-819x1024.jpg" width="819" height="1024" alt="Kovacs İzmir konser afişi" loading="lazy">
+        <picture class="art"><source media="(min-width: 761px)" srcset="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/izm_FB_Ev.jpg" width="1200" height="628"><img class="poster" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/izm_1350-819x1024.jpg" width="819" height="1024" alt="Kovacs İzmir konser afişi" loading="lazy"></picture>
       </div>
     </article>
     <article class="slide" role="group" aria-roledescription="slayt" aria-label="4 / 5: Kovacs, İstanbul" inert>
-      <img class="backdrop" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/ist_1350-819x1024.jpg" alt="" loading="lazy">
+      <img class="backdrop" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/ist_FB_Ev.jpg" alt="" loading="lazy">
       <div class="wrap slide-in">
         <div class="info">
           <p class="eyebrow">Yaklaşan konser</p>
@@ -246,11 +264,11 @@ footer address{font-style:normal}
             <a class="btn primary" href="https://www.bubilet.com.tr/istanbul/etkinlik/-100-muzik-sunar-kovacs-istanbul/seans/257906" target="_blank" rel="noopener">BuBilet'ten al</a>
           </div>
         </div>
-        <img class="poster" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/ist_1350-819x1024.jpg" width="819" height="1024" alt="Kovacs İstanbul konser afişi" loading="lazy">
+        <picture class="art"><source media="(min-width: 761px)" srcset="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/ist_FB_Ev.jpg" width="1200" height="628"><img class="poster" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/ist_1350-819x1024.jpg" width="819" height="1024" alt="Kovacs İstanbul konser afişi" loading="lazy"></picture>
       </div>
     </article>
     <article class="slide" role="group" aria-roledescription="slayt" aria-label="5 / 5: Kovacs, Ankara" inert>
-      <img class="backdrop" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/ank_1350-819x1024.jpg" alt="" loading="lazy">
+      <img class="backdrop" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/ank_FB_Ev.jpg" alt="" loading="lazy">
       <div class="wrap slide-in">
         <div class="info">
           <p class="eyebrow">Yaklaşan konser</p>
@@ -264,7 +282,7 @@ footer address{font-style:normal}
             <a class="btn primary" href="https://www.bubilet.com.tr/ankara/etkinlik/kovacs-ankara-" target="_blank" rel="noopener">BuBilet'ten al</a>
           </div>
         </div>
-        <img class="poster" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/ank_1350-819x1024.jpg" width="819" height="1024" alt="Kovacs Ankara konser afişi" loading="lazy">
+        <picture class="art"><source media="(min-width: 761px)" srcset="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/ank_FB_Ev.jpg" width="1200" height="628"><img class="poster" src="https://www.blacklabelevents.com.tr/wp-content/uploads/2026/12/ank_1350-819x1024.jpg" width="819" height="1024" alt="Kovacs Ankara konser afişi" loading="lazy"></picture>
       </div>
     </article>
     </div>

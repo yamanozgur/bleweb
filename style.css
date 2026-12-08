@@ -126,11 +126,13 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 }
 @media (max-width:760px){
   .about{grid-template-columns:minmax(0,1fr)}
-  .hero{height:auto;min-height:calc(100svh - 34px)}
+  .home header{position:static}
+  .hero{height:auto;min-height:0}
+  .slide::after,.backdrop{display:none}
   .slides{position:static;display:grid}
   .slide{position:relative;grid-area:1/1}
-  .slide-in{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:14px;padding-top:128px;padding-bottom:76px}
-  .slide .poster{order:-1;align-self:center;width:auto;height:30svh;min-height:180px;flex:none}
+  .slide-in{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:14px;padding-top:4px;padding-bottom:76px}
+  .slide .poster{order:-1;width:100%;height:auto;max-height:none;aspect-ratio:1200/628;flex:none;box-shadow:none}
   .info h2{font-size:clamp(23px,7.4vw,44px);margin-bottom:10px}
   .eyebrow{font-size:15px;margin-bottom:8px}
   header .wrap{padding-block:8px}

@@ -167,7 +167,8 @@ nav a[aria-current=page]{color:var(--text);box-shadow:inset 0 -3px var(--accent)
 
 /* Geçmiş konserler: yana kayan şerit ve arşiv ızgarası */
 .rail,.grid{list-style:none;display:grid;gap:16px}
-.rail{grid-auto-flow:column;grid-auto-columns:calc((100% - 4 * 16px) / 5);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:4px 4px 12px}
+.rail{grid-auto-flow:column;grid-auto-columns:calc((100% - 4 * 16px) / 5);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px}
+.rail::-webkit-scrollbar{display:none}
 .rail li{scroll-snap-align:start}
 :is(.rail,.grid) li{position:relative}
 .grid{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:48px}

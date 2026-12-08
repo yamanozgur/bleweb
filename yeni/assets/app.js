@@ -17,11 +17,14 @@ const slides = [...hero.querySelectorAll('.slide')];
 const dots = [...hero.querySelectorAll('.dot')];
 const play = hero.querySelector('.play');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const aurora = document.querySelector('.aurora');
 let index = 0, elapsed = 0, paused = reduce, hovering = false, focused = false, startX = null;
 function show(n) {
   index = (n + slides.length) % slides.length;
   slides.forEach((s, i) => { s.classList.toggle('active', i === index); s.inert = i !== index; });
   dots.forEach((d, i) => d.setAttribute('aria-current', i === index));
+  // Arka plan, görünen slaytın rengine geçer (geçiş CSS'te).
+  aurora.style.cssText = slides[index].dataset.glow || '';
   schedule();
 }
 // Süre yalnızca slayt gerçekten izlenirken birikir

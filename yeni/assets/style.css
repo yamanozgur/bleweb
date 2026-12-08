@@ -45,13 +45,16 @@ nav a:hover{color:var(--text)}
 /* Hareketli gradient zemin */
 .aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .aurora i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;will-change:transform;animation:drift 22s ease-in-out infinite alternate}
-.aurora i:nth-child(1){left:-35vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(var(--g1,179,18,31),.34),transparent)}
-.aurora i:nth-child(2){right:-40vmax;top:15vh;background:radial-gradient(closest-side,rgba(var(--g2,76,29,149),.30),transparent);animation-duration:28s;animation-delay:-9s}
-.aurora i:nth-child(3){left:10vw;bottom:-55vmax;background:radial-gradient(closest-side,rgba(var(--g3,15,76,92),.30),transparent);animation-duration:34s;animation-delay:-17s}
-/* Konser sayfası: afiş rengi biraz daha belirgin. */
-.aurora[style] i:nth-child(1){background:radial-gradient(closest-side,rgba(var(--g1),.50),transparent)}
-.aurora[style] i:nth-child(2){background:radial-gradient(closest-side,rgba(var(--g2),.42),transparent)}
-.aurora[style] i:nth-child(3){background:radial-gradient(closest-side,rgba(var(--g3),.42),transparent)}
+.aurora i:nth-child(1){left:-35vmax;top:-30vmax;background:radial-gradient(closest-side,var(--g1,#B3121F),transparent);opacity:.34}
+.aurora i:nth-child(2){right:-40vmax;top:15vh;background:radial-gradient(closest-side,var(--g2,#4C1D95),transparent);opacity:.3;animation-duration:28s;animation-delay:-9s}
+.aurora i:nth-child(3){left:10vw;bottom:-55vmax;background:radial-gradient(closest-side,var(--g3,#0F4C5C),transparent);opacity:.3;animation-duration:34s;animation-delay:-17s}
+/* Afiş ya da slayt rengi varsa biraz daha belirgin; slayt değişince renk yumuşakça geçer. */
+.aurora[style] i:nth-child(1){opacity:.5}
+.aurora[style] i:nth-child(2),.aurora[style] i:nth-child(3){opacity:.42}
+@property --g1{syntax:'<color>';inherits:true;initial-value:#B3121F}
+@property --g2{syntax:'<color>';inherits:true;initial-value:#4C1D95}
+@property --g3{syntax:'<color>';inherits:true;initial-value:#0F4C5C}
+.aurora{transition:--g1 1.2s ease,--g2 1.2s ease,--g3 1.2s ease}
 @keyframes drift{to{transform:translate3d(18vw,14vh,0) scale(1.25)}}
 
 /* Tam ekran slayt */

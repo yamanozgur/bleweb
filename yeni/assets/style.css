@@ -111,6 +111,7 @@ section{scroll-margin-top:0;padding-block:clamp(40px,6vw,88px);border-top:1px so
 .about{display:grid;grid-template-columns:1fr 1.3fr;gap:32px}
 .about p{max-width:62ch;color:var(--muted)}
 .about p+p{margin-top:14px}
+.about h2{font-size:24px;font-weight:700;line-height:1.15;margin:32px 0 10px}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 
@@ -250,6 +251,9 @@ form .btn{justify-self:start;min-width:180px}
 
 /* Sosyal medya ikonları */
 .social{display:flex;flex-wrap:wrap;gap:12px}
+.legal{display:flex;flex-wrap:wrap;gap:4px 20px}
+.legal a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+.legal a:hover{color:var(--text)}
 footer .social a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:2px;color:var(--muted);transition:color .18s,border-color .18s}
 footer .social a:hover{color:var(--text);border-color:var(--text)}
 .social svg{width:22px;height:22px;fill:currentColor}

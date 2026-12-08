@@ -1,3 +1,9 @@
+// Betiğin gösterdiği metinler sayfanın dilinde
+const words = {
+  en: { play: 'Play slideshow', pause: 'Pause slideshow', sending: 'Sending…', sent: 'Message sent. We will get back to you as soon as possible.', fix: 'Please correct the marked fields.', fail: 'Your message could not be sent. Please email ', us: 'us' },
+  hr: { play: 'Pokreni prikaz', pause: 'Zaustavi prikaz', sending: 'Šaljem…', sent: 'Poruka je poslana. Odgovorit ćemo vam što prije.', fix: 'Ispravite označena polja.', fail: 'Poruku nije bilo moguće poslati. Pišite na ', us: 'našu e-adresu' },
+  sl: { play: 'Zaženi predvajanje', pause: 'Ustavi predvajanje', sending: 'Pošiljam…', sent: 'Sporočilo je poslano. Odgovorili vam bomo v najkrajšem času.', fix: 'Popravite označena polja.', fail: 'Sporočila ni bilo mogoče poslati. Pišite na ', us: 'naš e-poštni naslov' },
+}[document.documentElement.lang] || {};
 const buttons = document.querySelectorAll('.filters button[data-city]');
 buttons.forEach(button => button.addEventListener('click', () => {
   buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
@@ -38,7 +44,7 @@ setInterval(() => {
 }, 250);
 function paintPlay() {
   play.classList.toggle('paused', paused);
-  play.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+  play.setAttribute('aria-label', paused ? words.play : words.pause);
 }
 play.addEventListener('click', () => { paused = !paused; focused = false; paintPlay(); schedule(); });
 hero.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => show(index + Number(b.dataset.step))));
@@ -91,22 +97,22 @@ if (form) {
     const invalid = fields.filter(el => !check(el));
     if (invalid.length) { invalid[0].focus(); return; }
     button.disabled = true;
-    status.textContent = 'Sending…';
+    status.textContent = words.sending;
     try {
       const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       const result = await response.json();
       if (result.ok) {
         form.reset();
-        status.textContent = 'Message sent. We will get back to you as soon as possible.';
+        status.textContent = words.sent;
       } else {
         const wrong = fields.filter(el => result.errors[el.name]);
         wrong.forEach(el => mark(el, false));
         if (wrong.length) wrong[0].focus();
-        status.textContent = result.errors.form || 'Please correct the marked fields.';
+        status.textContent = result.errors.form || words.fix;
       }
     } catch {
       const mail = document.querySelector('.contact a');
-      status.textContent = 'Your message could not be sent. Please email ' + (mail ? mail.textContent : 'us') + '.';
+      status.textContent = words.fail + (mail ? mail.textContent : words.us) + '.';
     }
     button.disabled = false;
   });

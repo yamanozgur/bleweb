@@ -55,6 +55,9 @@ nav a:hover{color:var(--text)}
 @property --g2{syntax:'<color>';inherits:true;initial-value:#4C1D95}
 @property --g3{syntax:'<color>';inherits:true;initial-value:#0F4C5C}
 .aurora{transition:--g1 1.2s ease,--g2 1.2s ease,--g3 1.2s ease}
+/* Nokta dokusu: yalnızca zeminde, afişlerin altında. */
+.aurora::after,.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.088) 1px,transparent 1.6px) 0 0/7px 7px}
+.slide::before{z-index:-1}
 @keyframes drift{to{transform:translate3d(18vw,14vh,0) scale(1.25)}}
 
 /* Tam ekran slayt */
@@ -63,7 +66,7 @@ nav a:hover{color:var(--text)}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
 .slide.active{opacity:1;visibility:visible;transition:opacity .8s ease}
 .backdrop{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;filter:blur(36px) saturate(1.2) brightness(.42);transform:scale(1.15);z-index:-2}
-.slide::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,11,.75),rgba(10,10,11,.15) 30%,rgba(10,10,11,.35) 70%,var(--bg))}
+.slide::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(10,10,11,.75),rgba(10,10,11,.15) 30%,rgba(10,10,11,.35) 70%,var(--bg))}
 .slide-in{height:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:120px;padding-bottom:104px}
 .info h2{font-size:clamp(52px,min(9.5vw,15vh),140px);margin-bottom:24px}
 .slide .poster{width:auto;height:100%;max-height:100%;min-height:0;justify-self:end;box-shadow:0 30px 80px rgba(0,0,0,.6)}

@@ -1,4 +1,4 @@
-const buttons = document.querySelectorAll('.filters button');
+const buttons = document.querySelectorAll('.filters button[data-city]');
 buttons.forEach(button => button.addEventListener('click', () => {
   buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
   document.querySelectorAll('.show').forEach(show => {

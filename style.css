@@ -20,7 +20,7 @@ h2,.title{font-size:clamp(34px,5vw,56px);font-weight:800}
 .home header{position:absolute;left:0;right:0;z-index:3}
 .inner header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:14px}
-header img{width:104px;height:auto}
+header img{--w:134px;display:block;width:var(--w);height:auto;/* dosyadaki şeffaf kenar boşluğunu telafi eder */margin:calc(var(--w) * -277 / 1350) calc(var(--w) * -126 / 1350) calc(var(--w) * -275 / 1350) calc(var(--w) * -114 / 1350)}
 nav{display:flex;flex-wrap:wrap}
 nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;text-decoration:none;font:700 19px var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 nav a:hover{color:var(--text)}
@@ -105,7 +105,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   nav{margin-right:-14px}
   .home header{position:static}
   header .wrap{padding-block:10px}
-  header img{width:96px}
+  header img{--w:116px}
   .hero{height:auto;min-height:0}
   .slides{position:static;display:grid;grid-template-columns:minmax(0,1fr)}
   .slide{position:relative;inset:auto;grid-area:1/1}
@@ -134,7 +134,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   .info h2{font-size:clamp(23px,7.4vw,44px);margin-bottom:10px}
   .eyebrow{font-size:15px;margin-bottom:8px}
   header .wrap{padding-block:8px}
-  header img{width:96px}
+  header img{--w:116px}
   .facts{margin-bottom:14px;column-gap:20px}
   .facts span{display:none}
   .facts li{font-size:20px;padding:6px 0}

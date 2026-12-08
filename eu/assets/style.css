@@ -131,7 +131,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   /* Görsel logonun solu ile menünün sonu arasında, kırpılmadan (2000×761) */
   nav{margin-right:-14px}
   .home header{position:static}
-  header .wrap{padding-block:10px}
+  header .wrap{padding-block:26px}
   header img{--w:116px}
   .hero{height:auto;min-height:0}
   .slides{position:static;display:grid;grid-template-columns:minmax(0,1fr)}
@@ -162,7 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   .slide .poster{order:-1;width:100%;height:auto;max-height:none;aspect-ratio:1200/628;flex:none;box-shadow:none}
   .info h2{font-size:clamp(23px,7.4vw,44px);margin-bottom:10px}
   .eyebrow{font-size:15px;margin-bottom:8px}
-  header .wrap{padding-block:8px}
+  header .wrap{padding-block:16px}
   header img{--w:116px}
   .facts{margin-bottom:14px;column-gap:20px}
   .facts span{display:none}

@@ -119,3 +119,19 @@ const tidyBars = () => document.querySelectorAll('.where').forEach(where => {
 });
 document.fonts.ready.then(tidyBars);
 addEventListener('resize', tidyBars);
+
+// Üst menü: kayınca gölge alır; aşağı inerken gizlenir, yukarı çıkınca görünür.
+const siteHeader = document.querySelector('header');
+if (siteHeader) {
+  let last = window.scrollY;
+  const mark = () => {
+    const y = window.scrollY;
+    siteHeader.classList.toggle('scrolled', y > 8);
+    if (Math.abs(y - last) > 6) {
+      siteHeader.classList.toggle('away', y > last && y > siteHeader.offsetHeight * 2);
+      last = y;
+    }
+  };
+  addEventListener('scroll', mark, {passive: true});
+  mark();
+}
